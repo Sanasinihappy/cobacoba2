@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Real Ecommerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">RealMarket</h1>
+      <nav>
+        <button id="cart-btn" class="btn">Keranjang (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Beli produk asli, tampilkan kenyataan</h2>
+        <p>Foto diambil dari koleksi foto nyata (Unsplash). Tampilan bersih, responsif, dan mudah dikustomisasi.</p>
+      </div>
+      <div class="hero-right">
+        <img src="https://source.unsplash.com/800x600/?shopping,market" alt="Hero real photo">
+      </div>
+    </section>
+
+    <section>
+      <h3 class="section-title">Produk Populer</h3>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart modal -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h4>Keranjang Anda</h4>
+        <button id="close-cart" class="btn btn-ghost">Tutup</button>
+      </header>
+      <div id="cart-items" class="cart-items"></div>
+      <footer class="modal-footer">
+        <div class="total-line">Total: <strong id="cart-total">Rp0</strong></div>
+        <div class="modal-actions">
+          <button id="checkout-btn" class="btn primary">Checkout</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="modal hidden">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h4>Checkout</h4>
+        <button id="close-checkout" class="btn btn-ghost">Tutup</button>
+      </header>
+      <form id="checkout-form" class="checkout-form">
+        <label>
+          Nama
+          <input required type="text" name="name" placeholder="Nama lengkap">
+        </label>
+        <label>
+          Email
+          <input required type="email" name="email" placeholder="email@contoh.com">
+        </label>
+        <label>
+          Alamat Pengiriman
+          <textarea required name="address" placeholder="Alamat lengkap"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Konfirmasi Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order confirmation -->
+  <div id="order-confirm" class="order-confirm hidden container">
+    <h3>Terima kasih! Pesanan Anda diterima.</h3>
+    <p id="order-info"></p>
+    <button id="order-ok" class="btn">Selesai</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Foto produk: Unsplash (sumber foto nyata). Ganti URL gambar untuk memakai foto milik Anda.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
